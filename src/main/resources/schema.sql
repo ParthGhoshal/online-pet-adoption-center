@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(64) NOT NULL,
+    role VARCHAR(10) NOT NULL DEFAULT 'USER'
+);
+
+CREATE TABLE IF NOT EXISTS pets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(20) NOT NULL,
+    breed VARCHAR(100),
+    age INT,
+    gender VARCHAR(10),
+    description VARCHAR(500),
+    status VARCHAR(15) NOT NULL DEFAULT 'Available'
+);
+
+CREATE TABLE IF NOT EXISTS applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    pet_id INT NOT NULL,
+    message VARCHAR(500),
+    status VARCHAR(15) NOT NULL DEFAULT 'Pending',
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (pet_id) REFERENCES pets(id) ON DELETE CASCADE
+);
